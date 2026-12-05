@@ -22,7 +22,7 @@ jobs:
           ruff check .
           black --check .
       - name: Tests
-        run: pytest -q
+        run: python -m pytest -q
 
   build-and-push-image:
     needs: test-and-lint
@@ -33,6 +33,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Log in to GHCR
+        if: github.event_name == 'push'
         uses: docker/login-action@v3
         with:
           registry: ghcr.io
@@ -50,6 +51,6 @@ jobs:
         uses: docker/build-push-action@v5
         with:
           context: .
-          push: true
+          push: ${{ github.event_name == 'push' }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}

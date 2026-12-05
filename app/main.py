@@ -1,9 +1,11 @@
+from contextlib import asynccontextmanager
+
+import joblib
 from fastapi import FastAPI
 from pydantic import BaseModel
-import joblib
+
 from src import utils
 from src.train import train_model
-from contextlib import asynccontextmanager
 
 utils_logger = utils.setup_logger("api")
 

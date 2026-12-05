@@ -1,11 +1,11 @@
 import joblib
+from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
-from sklearn.linear_model import LogisticRegression
 
+from . import utils
 from .data import load_dataset
 from .evaluate import evaluate
-from . import utils
 
 logger = utils.setup_logger("train")
 
